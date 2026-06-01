@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+.dev_start_time

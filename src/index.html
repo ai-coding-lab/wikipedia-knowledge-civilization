@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wikipedia Knowledge Graph</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #000;
+            --fg: #fff;
+            --muted: rgba(255, 255, 255, 0.62);
+            --line: rgba(255, 255, 255, 0.16);
+            --cyan: #00d4ff;
+            --lime: #3cff8f;
+            --amber: #ffd166;
+            --magenta: #ff3df2;
+            --orange: #ff7a3d;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: Inter, "Segoe UI", system-ui, sans-serif;
+            overflow: hidden;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+        }
+
+        .stage {
+            width: min(100vw, 56.25vh);
+            height: min(100vh, 177.78vw);
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+            padding: 28px 24px 18px;
+            background:
+                linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+                #000;
+            background-size: 34px 34px, 34px 34px, auto;
+        }
+
+        .top {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: start;
+            gap: 12px;
+        }
+
+        h1 {
+            font-size: clamp(28px, 7.4vw, 42px);
+            line-height: 1;
+            font-weight: 950;
+            letter-spacing: 0;
+        }
+
+        .timebox {
+            min-width: 112px;
+            text-align: right;
+        }
+
+        .time-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .time-value {
+            margin-top: 2px;
+            color: var(--amber);
+            font-size: clamp(24px, 6.3vw, 34px);
+            line-height: 1;
+            font-weight: 950;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .source {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        .totals {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .total {
+            border-left: 3px solid var(--cyan);
+            padding-left: 9px;
+            min-height: 43px;
+        }
+
+        .total:nth-child(2) { border-left-color: var(--lime); }
+        .total:nth-child(3) { border-left-color: var(--amber); }
+        .total:nth-child(4) { border-left-color: var(--magenta); }
+
+        .label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .value {
+            margin-top: 2px;
+            font-size: clamp(19px, 5.2vw, 27px);
+            line-height: 1;
+            font-weight: 950;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .section {
+            margin-top: 17px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: clamp(17px, 4.5vw, 23px);
+            line-height: 1.1;
+            font-weight: 950;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .bars {
+            display: grid;
+            gap: 6px;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 68px 1fr 56px;
+            align-items: center;
+            gap: 8px;
+            min-height: 25px;
+        }
+
+        .name {
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track {
+            height: 14px;
+            background: rgba(255,255,255,0.1);
+            border-left: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: var(--w);
+            background: var(--c);
+            box-shadow: 0 0 11px var(--c);
+            transition: width 0.35s ease;
+        }
+
+        .bar-value {
+            font-size: 12px;
+            font-weight: 900;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scatter-wrap {
+            position: relative;
+            height: 166px;
+            border-left: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background:
+                linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 100% 25%, 25% 100%;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .point {
+            filter: drop-shadow(0 0 8px currentColor);
+            animation: breathe 1.6s ease-in-out infinite alternate;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .point-label {
+            fill: #fff;
+            font-size: 12px;
+            font-weight: 900;
+            paint-order: stroke;
+            stroke: #000;
+            stroke-width: 4px;
+            stroke-linejoin: round;
+        }
+
+        .axis {
+            position: absolute;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .axis.x {
+            right: 0;
+            bottom: -18px;
+        }
+
+        .axis.y {
+            left: 5px;
+            top: 5px;
+        }
+
+        .caption {
+            margin-top: 17px;
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            line-height: 1.45;
+            font-weight: 750;
+        }
+
+        @keyframes breathe {
+            to { opacity: 0.72; }
+        }
+    </style>
+</head>
+<body>
+    <main class="stage">
+        <div class="top">
+            <h1>Wikipedia<br>推定推移</h1>
+            <div class="timebox">
+                <div class="time-label">表示時点</div>
+                <div class="time-value" id="timeValue">----</div>
+            </div>
+        </div>
+        <p class="source" id="source">Data loading...</p>
+
+        <section class="totals" aria-label="totals">
+            <div class="total">
+                <div class="label">言語版</div>
+                <div class="value" id="totalLangs">-</div>
+            </div>
+            <div class="total">
+                <div class="label">記事数</div>
+                <div class="value" id="totalArticles">-</div>
+            </div>
+            <div class="total">
+                <div class="label">編集数</div>
+                <div class="value" id="totalEdits">-</div>
+            </div>
+            <div class="total">
+                <div class="label">活動者</div>
+                <div class="value" id="totalActive">-</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>記事数ランキング</h2>
+                <div class="hint">横幅 = 記事数</div>
+            </div>
+            <div class="bars" id="bars"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>記事数 × 編集数</h2>
+                <div class="hint">右上ほど巨大</div>
+            </div>
+            <div class="scatter-wrap">
+                <svg id="scatter" viewBox="0 0 360 166" role="img" aria-label="articles by edits scatter plot"></svg>
+                <div class="axis y">編集数 ↑</div>
+                <div class="axis x">記事数 →</div>
+            </div>
+        </section>
+
+        <p class="caption" id="caption">まずは棒グラフと散布図で、どの言語版が大きいかだけを見る画面です。</p>
+    </main>
+
+    <script>
+        const COLORS = ['#00d4ff', '#ffd166', '#ff3df2', '#ff7a3d', '#9dfcff', '#3cff8f'];
+        const els = {
+            source: document.getElementById('source'),
+            totalLangs: document.getElementById('totalLangs'),
+            totalArticles: document.getElementById('totalArticles'),
+            totalEdits: document.getElementById('totalEdits'),
+            totalActive: document.getElementById('totalActive'),
+            timeValue: document.getElementById('timeValue'),
+            bars: document.getElementById('bars'),
+            scatter: document.getElementById('scatter'),
+            caption: document.getElementById('caption')
+        };
+
+        function compact(value, digits = 1) {
+            if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(2)}B`;
+            if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(digits)}M`;
+            if (value >= 1_000) return `${Math.round(value / 1_000)}k`;
+            return String(Math.round(value));
+        }
+
+        function pct(value, max) {
+            return `${Math.max(4, Math.round(value / max * 100))}%`;
+        }
+
+        function renderBars(languages, maxArticles) {
+            els.bars.innerHTML = languages.map((language, index) => `
+                <div class="bar-row">
+                    <div class="name">${language.label}</div>
+                    <div class="track">
+                        <div class="bar" style="--w: ${pct(language.articles, maxArticles)}; --c: ${language.color || COLORS[index % COLORS.length]}"></div>
+                    </div>
+                    <div class="bar-value">${compact(language.articles, 2)}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderScatter(languages, maxima) {
+            const width = 360;
+            const height = 166;
+            const pad = 24;
+
+            els.scatter.innerHTML = languages.map((language, index) => {
+                const x = pad + (language.articles / maxima.articles) * (width - pad * 2);
+                const y = height - pad - (language.edits / maxima.edits) * (height - pad * 2);
+                const r = 6 + Math.sqrt(language.activeUsers / maxima.activeUsers) * 13;
+                const color = language.color || COLORS[index % COLORS.length];
+                const labelX = Math.min(width - 72, x + r + 5);
+                const labelY = Math.max(15, y + 4);
+                return `
+                    <g>
+                        <circle class="point" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" fill-opacity="0.58" stroke="${color}" stroke-width="2" style="color:${color}; animation-delay:${index * 0.08}s"></circle>
+                        <text class="point-label" x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}">${language.label}</text>
+                    </g>
+                `;
+            }).join('');
+        }
+
+        function monthIndex(year, month) {
+            return year * 12 + month - 1;
+        }
+
+        function fromMonthIndex(index) {
+            return {
+                year: Math.floor(index / 12),
+                month: index % 12 + 1
+            };
+        }
+
+        function parseFinalDate(sourceDescription) {
+            const match = sourceDescription.match(/Last update: \w+ (\w+) \d+ \d+:\d+:\d+ UTC (\d{4})/);
+            const monthNames = {
+                Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
+                Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12
+            };
+            if (!match) return { year: 2026, month: 5 };
+            return { year: Number(match[2]), month: monthNames[match[1]] || 1 };
+        }
+
+        function buildFrames(timeline, finalDate, stepMonths = 6) {
+            const anchors = timeline.map((point, index) => ({
+                ...point,
+                monthIndex: index === timeline.length - 1 ? monthIndex(finalDate.year, finalDate.month) : monthIndex(point.year, 1)
+            }));
+            const start = anchors[0].monthIndex;
+            const end = anchors[anchors.length - 1].monthIndex;
+            const frames = [];
+
+            for (let current = start; current <= end; current += stepMonths) {
+                const nextAnchorIndex = anchors.findIndex((anchor) => anchor.monthIndex >= current);
+                const hi = Math.max(1, nextAnchorIndex === -1 ? anchors.length - 1 : nextAnchorIndex);
+                const lo = hi - 1;
+                const a = anchors[lo];
+                const b = anchors[hi];
+                const span = Math.max(1, b.monthIndex - a.monthIndex);
+                const f = Math.min(1, Math.max(0, (current - a.monthIndex) / span));
+                const smooth = f * f * (3 - 2 * f);
+                const date = fromMonthIndex(current);
+                frames.push({
+                    date,
+                    langs: Math.round(a.langs + (b.langs - a.langs) * smooth),
+                    articles: a.articles + (b.articles - a.articles) * smooth,
+                    edits: a.edits + (b.edits - a.edits) * smooth,
+                    contributors: a.contributors + (b.contributors - a.contributors) * smooth
+                });
+            }
+
+            const finalFrame = frames[frames.length - 1];
+            if (!finalFrame || finalFrame.date.year !== finalDate.year || finalFrame.date.month !== finalDate.month) {
+                const latest = timeline[timeline.length - 1];
+                frames.push({
+                    date: finalDate,
+                    langs: latest.langs,
+                    articles: latest.articles,
+                    edits: latest.edits,
+                    contributors: latest.contributors
+                });
+            }
+
+            return frames;
+        }
+
+        function scaleLanguages(baseLanguages, frame, totals) {
+            const articleScale = (frame.articles * 1_000_000) / totals.articles;
+            const editScale = (frame.edits * 1_000_000_000) / totals.edits;
+            const activeScale = (frame.contributors * 1_000) / totals.activeUsers;
+
+            return baseLanguages.map((language) => ({
+                ...language,
+                articles: Math.max(1, language.articles * articleScale),
+                edits: Math.max(1, language.edits * editScale),
+                activeUsers: Math.max(1, language.activeUsers * activeScale)
+            }));
+        }
+
+        function renderFrame(frame, baseLanguages, totals, maxima) {
+            const languages = scaleLanguages(baseLanguages, frame, totals);
+            els.timeValue.textContent = `${frame.date.year}/${String(frame.date.month).padStart(2, '0')}`;
+            els.totalLangs.textContent = frame.langs;
+            els.totalArticles.textContent = compact(frame.articles * 1_000_000);
+            els.totalEdits.textContent = compact(frame.edits * 1_000_000_000);
+            els.totalActive.textContent = compact(frame.contributors * 1_000);
+            renderBars(languages, maxima.articles);
+            renderScatter(languages, maxima);
+        }
+
+        async function load() {
+            const response = await fetch('data/wikimedia-stats.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            const languages = [...data.selectedLanguages].sort((a, b) => b.articles - a.articles);
+            const finalDate = parseFinalDate(data.source.description);
+            const frames = buildFrames(data.timeline, finalDate, 6);
+            const maxima = {
+                articles: Math.max(...languages.map((language) => language.articles)),
+                edits: Math.max(...languages.map((language) => language.edits)),
+                activeUsers: Math.max(...languages.map((language) => language.activeUsers))
+            };
+
+            els.source.textContent = `${data.source.name} / ${data.source.description.replace('Wikipedia Site Statistics. ', '')}`;
+            els.caption.textContent = `0.5秒ごとに半年進む推定推移。終点は最新実データ、途中はスケール補間です。`;
+
+            let frameIndex = 0;
+            renderFrame(frames[frameIndex], languages, data.totals, maxima);
+            setInterval(() => {
+                frameIndex = (frameIndex + 1) % frames.length;
+                renderFrame(frames[frameIndex], languages, data.totals, maxima);
+            }, 500);
+        }
+
+        load().catch((error) => {
+            els.source.textContent = `data/wikimedia-stats.json を読み込めません: ${error.message}`;
+        });
+    </script>
+</body>
+</html>

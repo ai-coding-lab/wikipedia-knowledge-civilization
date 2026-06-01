@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wikipedia Knowledge Civilization Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #000;
+            color: #fff;
+            font-family: Inter, "Segoe UI", system-ui, sans-serif;
+            overflow: hidden;
+        }
+
+        .frame {
+            width: min(100vw, 56.25vh);
+            height: min(100vh, 177.78vw);
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+            padding: 42px 25px 30px;
+            background:
+                radial-gradient(circle at 50% 31%, rgba(0, 212, 255, 0.24), transparent 29%),
+                radial-gradient(circle at 24% 68%, rgba(255, 61, 242, 0.16), transparent 27%),
+                linear-gradient(-45deg, #000, #05111a, #110416, #000);
+            background-size: 100% 100%, 100% 100%, 400% 400%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        h1 {
+            font-size: clamp(32px, 8.6vw, 50px);
+            line-height: 0.98;
+            font-weight: 950;
+            letter-spacing: 0;
+            text-shadow: 0 0 18px rgba(0, 212, 255, 0.42);
+        }
+
+        h1 span {
+            display: block;
+            color: #ffd166;
+        }
+
+        .viz {
+            margin-top: 30px;
+            height: 220px;
+            opacity: 0;
+            animation: fadeSlideIn 0.55s ease 1s forwards;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .continent {
+            filter: drop-shadow(0 0 10px currentColor);
+            transform-origin: center;
+            animation: pulse 1.8s ease-in-out infinite alternate;
+        }
+
+        .cell {
+            animation: blink 1.2s ease-in-out infinite alternate;
+        }
+
+        .orbit {
+            stroke-dasharray: 7 9;
+            animation: dash 4s linear infinite;
+        }
+
+        @keyframes pulse {
+            to { transform: scale(1.05); opacity: 0.78; }
+        }
+
+        @keyframes blink {
+            to { opacity: 0.35; }
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -80; }
+        }
+
+        .desc {
+            margin-top: 18px;
+            color: rgba(255,255,255,0.82);
+            font-size: clamp(16px, 4.2vw, 21px);
+            line-height: 1.45;
+            font-weight: 800;
+            opacity: 0;
+            animation: fadeSlideIn 0.55s ease 1s forwards;
+        }
+
+        .prompt-box {
+            margin-top: 24px;
+            padding: 18px 16px;
+            background: rgba(0, 0, 0, 0.62);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: inset 0 0 22px rgba(0, 212, 255, 0.09), 0 0 20px rgba(255, 61, 242, 0.11);
+            opacity: 0;
+            animation: fadeSlideIn 0.45s ease 2s forwards;
+        }
+
+        .prompt-box h2 {
+            font-size: 19px;
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .line {
+            display: block;
+            width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00d4ff;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.9;
+        }
+
+        .line:nth-child(2) { animation: typing 0.9s steps(26, end) 3s forwards; }
+        .line:nth-child(3) { animation: typing 0.9s steps(26, end) 4s forwards; }
+        .line:nth-child(4) { animation: typing 0.9s steps(26, end) 5s forwards; }
+
+        .source {
+            margin-top: 13px;
+            color: rgba(255,255,255,0.52);
+            font-size: 12px;
+            line-height: 1.35;
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease 5s forwards;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <main class="frame">
+        <h1>Wikipedia <span>Knowledge Civilization</span></h1>
+
+        <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 340 220">
+                <ellipse class="orbit" cx="170" cy="110" rx="150" ry="78" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <ellipse class="orbit" cx="170" cy="110" rx="92" ry="130" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+                <circle cx="170" cy="110" r="18" fill="#ffd166" opacity="0.88" filter="drop-shadow(0 0 14px #ffd166)"/>
+                <ellipse class="continent" cx="202" cy="82" rx="74" ry="39" fill="rgba(0,212,255,0.28)" stroke="#00d4ff" stroke-width="2"/>
+                <ellipse class="continent" cx="116" cy="122" rx="58" ry="34" fill="rgba(255,209,102,0.24)" stroke="#ffd166" stroke-width="2"/>
+                <ellipse class="continent" cx="222" cy="152" rx="48" ry="30" fill="rgba(60,255,143,0.24)" stroke="#3cff8f" stroke-width="2"/>
+                <ellipse class="continent" cx="105" cy="70" rx="44" ry="25" fill="rgba(255,61,242,0.22)" stroke="#ff3df2" stroke-width="2"/>
+                <circle class="cell" cx="210" cy="78" r="3" fill="#fff"/>
+                <circle class="cell" cx="229" cy="95" r="2.5" fill="#00d4ff"/>
+                <circle class="cell" cx="178" cy="83" r="2.5" fill="#00d4ff"/>
+                <circle class="cell" cx="113" cy="120" r="3" fill="#ffd166"/>
+                <circle class="cell" cx="241" cy="151" r="3" fill="#3cff8f"/>
+                <circle class="cell" cx="96" cy="67" r="3" fill="#ff3df2"/>
+            </svg>
+        </div>
+
+        <p class="desc">Wikimedia実統計を取得し、Wikipediaの言語版・記事数・編集履歴を光る大陸として見せる。</p>
+
+        <section class="prompt-box">
+            <h2>プロンプト(要約)</h2>
+            <span class="line">1. Wikimedia実統計をJSON化</span>
+            <span class="line">2. 記事は光、編集は粒子で流す</span>
+            <span class="line">3. 0秒目から完成UIを表示</span>
+            <p class="source">Data: Commons Data:Wikipedia statistics/data.tab, updated May 31 2026 UTC.</p>
+        </section>
+    </main>
+</body>
+</html>

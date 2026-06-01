@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": 2,
+  "fetchedAt": "2026-05-31T16:30:11.752Z",
+  "source": {
+    "name": "Commons Data:Wikipedia statistics/data.tab",
+    "url": "https://commons.wikimedia.org/wiki/Data:Wikipedia_statistics/data.tab?action=raw",
+    "description": "Wikipedia Site Statistics. Last update: Sun May 31 15:45:04 UTC 2026",
+    "sources": "Data source: Calculated from [[:mw:API:Siteinfo]] and posted by [https://github.com/greencardamom/Numberof Numberof bot]. This page is generated automatically, manual changes will be overwritten.",
+    "recentChanges": "https://www.mediawiki.org/wiki/API:Recentchanges"
+  },
+  "notes": [
+    "The main totals and language cards are real values from Commons tabular data generated from MediaWiki API:Siteinfo.",
+    "The data.tab description contains its own last update timestamp.",
+    "activeUsers is summed across active Wikipedia language editions and may count the same person more than once.",
+    "RecentChanges is optional and stores page titles/timestamps only; editor names and IP addresses are not collected.",
+    "The timeline scales current real totals for visual growth pacing; the current HUD and cards use fetched real values."
+  ],
+  "totals": {
+    "languageVersions": 364,
+    "articles": 67504223,
+    "edits": 3888217228,
+    "pages": 268481482,
+    "users": 130980588,
+    "activeUsers": 630814,
+    "admins": 3392
+  },
+  "selectedLanguages": [
+    {
+      "site": "en.wikipedia",
+      "code": "en",
+      "label": "English",
+      "color": "#00d4ff",
+      "x": 0.55,
+      "y": 0.33,
+      "rx": 0.24,
+      "ry": 0.13,
+      "articles": 7189098,
+      "edits": 1352307877,
+      "pages": 65685784,
+      "users": 53061210,
+      "activeUsers": 276243,
+      "admins": 817
+    },
+    {
+      "site": "de.wikipedia",
+      "code": "de",
+      "label": "Deutsch",
+      "color": "#ffd166",
+      "x": 0.34,
+      "y": 0.46,
+      "rx": 0.18,
+      "ry": 0.11,
+      "articles": 3125858,
+      "edits": 265290890,
+      "pages": 8553205,
+      "users": 5171539,
+      "activeUsers": 36370,
+      "admins": 162
+    },
+    {
+      "site": "fr.wikipedia",
+      "code": "fr",
+      "label": "Francais",
+      "color": "#ff3df2",
+      "x": 0.48,
+      "y": 0.64,
+      "rx": 0.17,
+      "ry": 0.1,
+      "articles": 2761113,
+      "edits": 236190317,
+      "pages": 13986965,
+      "users": 5842978,
+      "activeUsers": 38494,
+      "admins": 143
+    },
+    {
+      "site": "es.wikipedia",
+      "code": "es",
+      "label": "Espanol",
+      "color": "#ff7a3d",
+      "x": 0.76,
+      "y": 0.39,
+      "rx": 0.13,
+      "ry": 0.08,
+      "articles": 2116566,
+      "edits": 173262348,
+      "pages": 8657239,
+      "users": 7988302,
+      "activeUsers": 44165,
+      "admins": 54
+    },
+    {
+      "site": "ru.wikipedia",
+      "code": "ru",
+      "label": "Russian",
+      "color": "#9dfcff",
+      "x": 0.26,
+      "y": 0.62,
+      "rx": 0.13,
+      "ry": 0.085,
+      "articles": 2103294,
+      "edits": 153049365,
+      "pages": 8503422,
+      "users": 3974597,
+      "activeUsers": 19213,
+      "admins": 63
+    },
+    {
+      "site": "ja.wikipedia",
+      "code": "ja",
+      "label": "日本語",
+      "color": "#3cff8f",
+      "x": 0.68,
+      "y": 0.53,
+      "rx": 0.15,
+      "ry": 0.1,
+      "articles": 1503989,
+      "edits": 109552030,
+      "pages": 4417316,
+      "users": 2653403,
+      "activeUsers": 25559,
+      "admins": 39
+    }
+  ],
+  "recentChanges": {
+    "en": [
+      {
+        "title": "2009 UCI Track Cycling World Championships – Women's sprint",
+        "timestamp": "2026-05-31T16:30:08Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Werner Drechsler",
+        "timestamp": "2026-05-31T16:30:08Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Haukadalur (Bláskógabyggð)",
+        "timestamp": "2026-05-31T16:30:05Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "List of FM radio stations in the United States by call sign (initial letters WD–WF)",
+        "timestamp": "2026-05-31T16:30:05Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Boris Vujčić",
+        "timestamp": "2026-05-31T16:30:03Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "List of international goals scored by Andriy Yarmolenko",
+        "timestamp": "2026-05-31T16:30:02Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Jeremy Sochan",
+        "timestamp": "2026-05-31T16:29:59Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Vita (rapper)",
+        "timestamp": "2026-05-31T16:29:58Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "2026 Baltic Sea Darts Open",
+        "timestamp": "2026-05-31T16:29:55Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Hugh Jeudwine",
+        "timestamp": "2026-05-31T16:29:55Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Grant Stewart (cricketer)",
+        "timestamp": "2026-05-31T16:29:55Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Lake Tanganyika",
+        "timestamp": "2026-05-31T16:29:54Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Rockaway Records",
+        "timestamp": "2026-05-31T16:29:54Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Full Circle (1977 film)",
+        "timestamp": "2026-05-31T16:29:53Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Northern Essex Community College",
+        "timestamp": "2026-05-31T16:29:53Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Albert Goldthorpe",
+        "timestamp": "2026-05-31T16:29:53Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Christianity and colonialism",
+        "timestamp": "2026-05-31T16:29:52Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "List of African-American U.S. state firsts",
+        "timestamp": "2026-05-31T16:29:51Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "List of Indian Premier League awards",
+        "timestamp": "2026-05-31T16:29:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Alethorpe",
+        "timestamp": "2026-05-31T16:29:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      }
+    ],
+    "de": [
+      {
+        "title": "Blüte",
+        "timestamp": "2026-05-31T16:30:06Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Radu-Dinel Miruță",
+        "timestamp": "2026-05-31T16:30:05Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Generaldirektion der Europäischen Kommission",
+        "timestamp": "2026-05-31T16:30:00Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Michael Dunlop",
+        "timestamp": "2026-05-31T16:29:58Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "FC Barcelona (Frauenfußball)",
+        "timestamp": "2026-05-31T16:29:57Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Jürgen Stenzel",
+        "timestamp": "2026-05-31T16:29:56Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Liste der Kulturdenkmale in Unterwellenborn",
+        "timestamp": "2026-05-31T16:29:44Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Die Graslöwen",
+        "timestamp": "2026-05-31T16:29:44Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Radu-Dinel Miruță",
+        "timestamp": "2026-05-31T16:29:43Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Azubiticket",
+        "timestamp": "2026-05-31T16:29:39Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Doppelharfe",
+        "timestamp": "2026-05-31T16:29:38Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Jung (Familienname)",
+        "timestamp": "2026-05-31T16:29:33Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Fußball-Verbandspokal 2025/26",
+        "timestamp": "2026-05-31T16:29:31Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Kurd von Schöning",
+        "timestamp": "2026-05-31T16:29:30Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Ministerium der Finanzen der DDR",
+        "timestamp": "2026-05-31T16:29:27Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Symone Darius",
+        "timestamp": "2026-05-31T16:29:23Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Bismarckturm (Berggießhübel)",
+        "timestamp": "2026-05-31T16:29:22Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Nekrolog 1. Quartal 1990",
+        "timestamp": "2026-05-31T16:29:19Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Liste der Baudenkmäler in Wallenfels",
+        "timestamp": "2026-05-31T16:29:18Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Wolfgang Kubicki",
+        "timestamp": "2026-05-31T16:29:17Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      }
+    ],
+    "fr": [
+      {
+        "title": "Notozomus jacquelinae",
+        "timestamp": "2026-05-31T16:30:08Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Beuvron-en-Auge",
+        "timestamp": "2026-05-31T16:30:07Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Lac de l'Achigan",
+        "timestamp": "2026-05-31T16:30:06Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Sophie Troubetskoï",
+        "timestamp": "2026-05-31T16:30:04Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Snail Mail",
+        "timestamp": "2026-05-31T16:29:56Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Sophie Troubetskoï",
+        "timestamp": "2026-05-31T16:29:56Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "A Million Splashes of Colour",
+        "timestamp": "2026-05-31T16:29:55Z",
+        "type": "log",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Lieuron",
+        "timestamp": "2026-05-31T16:29:50Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Coupe des champions de la CONCACAF 2026",
+        "timestamp": "2026-05-31T16:29:50Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Réseau de bus du Mantois",
+        "timestamp": "2026-05-31T16:29:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Sophie Troubetskoï",
+        "timestamp": "2026-05-31T16:29:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Hespérie à deux points",
+        "timestamp": "2026-05-31T16:29:46Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Marine Leonardi",
+        "timestamp": "2026-05-31T16:29:45Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Culture de Starčevo",
+        "timestamp": "2026-05-31T16:29:44Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Route asiatique 63",
+        "timestamp": "2026-05-31T16:29:37Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Chemin de fer Yverdon-Sainte-Croix",
+        "timestamp": "2026-05-31T16:29:36Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Un luth constellé de mélancolie",
+        "timestamp": "2026-05-31T16:29:33Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Bergheim",
+        "timestamp": "2026-05-31T16:29:30Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "NGC 6116",
+        "timestamp": "2026-05-31T16:29:21Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Midi Madagasikara",
+        "timestamp": "2026-05-31T16:29:19Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      }
+    ],
+    "es": [
+      {
+        "title": "Call of Duty: Modern Warfare 4 (videojuego de 2026)",
+        "timestamp": "2026-05-31T16:30:08Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Monumento al general Mola (Valle de Oca)",
+        "timestamp": "2026-05-31T16:30:04Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Sarimanok",
+        "timestamp": "2026-05-31T16:30:03Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Ricardo de Titto",
+        "timestamp": "2026-05-31T16:29:59Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Clásico Almirante Brown-Nueva Chicago",
+        "timestamp": "2026-05-31T16:29:57Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Campeonato Europeo Sub-17 de la UEFA 2026",
+        "timestamp": "2026-05-31T16:29:53Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Copa del Rey de tenis",
+        "timestamp": "2026-05-31T16:29:52Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Call of Duty: Modern Warfare 4 (videojuego de 2026)",
+        "timestamp": "2026-05-31T16:29:44Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Corydoras parallelus",
+        "timestamp": "2026-05-31T16:29:38Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Conrad Anker",
+        "timestamp": "2026-05-31T16:29:33Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Yelena Bóvina",
+        "timestamp": "2026-05-31T16:29:33Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Ricardo de Titto",
+        "timestamp": "2026-05-31T16:29:26Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Universidad Nacional José Faustino Sánchez Carrión",
+        "timestamp": "2026-05-31T16:29:10Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "San Antonio Spurs",
+        "timestamp": "2026-05-31T16:28:54Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "San Jacinto Chilateca",
+        "timestamp": "2026-05-31T16:28:48Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Kareem Moses",
+        "timestamp": "2026-05-31T16:28:44Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "José Vilar",
+        "timestamp": "2026-05-31T16:28:39Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Campeonato Europeo Sub-17 de la UEFA 2026",
+        "timestamp": "2026-05-31T16:28:36Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Yelena Deméntieva",
+        "timestamp": "2026-05-31T16:28:31Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Miguel Ángel Menéndez",
+        "timestamp": "2026-05-31T16:28:31Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      }
+    ],
+    "ru": [
+      {
+        "title": "Азербайджанский государственный кукольный театр",
+        "timestamp": "2026-05-31T16:30:07Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Теволде Берхан Гебре Эдзиабхер",
+        "timestamp": "2026-05-31T16:30:05Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Фильм о семейке Брейди",
+        "timestamp": "2026-05-31T16:30:04Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Парки, Рикки",
+        "timestamp": "2026-05-31T16:30:00Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Tanzetica",
+        "timestamp": "2026-05-31T16:29:50Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Углеводородоем",
+        "timestamp": "2026-05-31T16:29:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Луховицкий, Лев Всеволодович",
+        "timestamp": "2026-05-31T16:29:45Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Азербайджанский государственный кукольный театр",
+        "timestamp": "2026-05-31T16:29:38Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Гиш, Дуэйн",
+        "timestamp": "2026-05-31T16:29:19Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Трайт",
+        "timestamp": "2026-05-31T16:29:10Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Луховицкий, Лев Всеволодович",
+        "timestamp": "2026-05-31T16:29:07Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "The Simpsons 138th Episode Spectacular",
+        "timestamp": "2026-05-31T16:29:07Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Иван Путин",
+        "timestamp": "2026-05-31T16:29:05Z",
+        "type": "new",
+        "new": true,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Бутурлин, Пётр Александрович",
+        "timestamp": "2026-05-31T16:29:02Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": true
+      },
+      {
+        "title": "Рутульцы",
+        "timestamp": "2026-05-31T16:28:58Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Никольская церковь (Слободской)",
+        "timestamp": "2026-05-31T16:28:56Z",
+        "type": "new",
+        "new": true,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Кубок Латвии по футболу среди женщин 2018",
+        "timestamp": "2026-05-31T16:28:49Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Савро",
+        "timestamp": "2026-05-31T16:28:42Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "Углеводородоем",
+        "timestamp": "2026-05-31T16:28:42Z",
+        "type": "log",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "Кладбище Надежды",
+        "timestamp": "2026-05-31T16:28:29Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      }
+    ],
+    "ja": [
+      {
+        "title": "Wired Equivalent Privacy",
+        "timestamp": "2026-05-31T16:30:02Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "アークナイツ:エンドフィールド",
+        "timestamp": "2026-05-31T16:29:34Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "富士川 (千葉県)",
+        "timestamp": "2026-05-31T16:29:21Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "ポケモン+ノブナガの野望",
+        "timestamp": "2026-05-31T16:29:13Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "原嶋勝美",
+        "timestamp": "2026-05-31T16:29:07Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "六名駅",
+        "timestamp": "2026-05-31T16:28:58Z",
+        "type": "edit",
+        "new": false,
+        "minor": true,
+        "bot": false
+      },
+      {
+        "title": "日本アニメ（ーター）見本市",
+        "timestamp": "2026-05-31T16:28:14Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "土田由美",
+        "timestamp": "2026-05-31T16:28:06Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "長宗我部元親",
+        "timestamp": "2026-05-31T16:27:54Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "大好き!五つ子",
+        "timestamp": "2026-05-31T16:27:50Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "古屋博敏",
+        "timestamp": "2026-05-31T16:27:38Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "直撃!コロシアム!! ズバッと!TV",
+        "timestamp": "2026-05-31T16:27:16Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "ポケとる",
+        "timestamp": "2026-05-31T16:27:06Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "ホンダ・N-ONE",
+        "timestamp": "2026-05-31T16:26:56Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "寺園春菜",
+        "timestamp": "2026-05-31T16:26:50Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "直撃!コロシアム!! ズバッと!TV",
+        "timestamp": "2026-05-31T16:26:46Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "豊玉北",
+        "timestamp": "2026-05-31T16:26:39Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "ラジャブアリ・シェイドゥラエフ",
+        "timestamp": "2026-05-31T16:26:33Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "版元",
+        "timestamp": "2026-05-31T16:26:29Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      },
+      {
+        "title": "内ヶ島氏理",
+        "timestamp": "2026-05-31T16:26:26Z",
+        "type": "edit",
+        "new": false,
+        "minor": false,
+        "bot": false
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "year": 2001,
+      "langs": 1,
+      "articles": 0.02,
+      "edits": 0.0012,
+      "contributors": 0.189
+    },
+    {
+      "year": 2004,
+      "langs": 13,
+      "articles": 0.608,
+      "edits": 0.035,
+      "contributors": 5.677
+    },
+    {
+      "year": 2008,
+      "langs": 233,
+      "articles": 10.801,
+      "edits": 0.6221,
+      "contributors": 100.93
+    },
+    {
+      "year": 2012,
+      "langs": 364,
+      "articles": 24.977,
+      "edits": 1.4386,
+      "contributors": 233.401
+    },
+    {
+      "year": 2016,
+      "langs": 364,
+      "articles": 42.528,
+      "edits": 2.4496,
+      "contributors": 397.413
+    },
+    {
+      "year": 2020,
+      "langs": 364,
+      "articles": 58.054,
+      "edits": 3.3439,
+      "contributors": 542.5
+    },
+    {
+      "year": 2026,
+      "langs": 364,
+      "articles": 67.504,
+      "edits": 3.8882,
+      "contributors": 630.814
+    }
+  ]
+}
